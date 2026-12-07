@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shakzo B | دجاج مقلي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C8102E;--gold:#FFC21A;--ink:#2B1810;--paper:#FFFDF7;--soft:#FFF1CC;--line:#EBD9A8;--text:#2B1810;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1F130D;--soft:#33200F;--line:#5A3A1E;--text:#FFF3D6}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--text);font-family:Cairo,system-ui,sans-serif;line-height:1.7}
+h1,h2,h3{font-family:Lalezar,Cairo,sans-serif;font-weight:400;margin:0;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{background:var(--red);color:#fff;padding:28px 20px 56px;text-align:center;position:relative;overflow:hidden}
+.hero nav{display:flex;justify-content:space-between;align-items:center;max-width:960px;margin:0 auto 36px;font-weight:600}
+.hero nav a{text-decoration:none;margin-inline-start:16px}
+.logo{font-family:Lalezar;font-size:1.6rem;letter-spacing:.5px;direction:ltr;color:var(--gold)}
+.brand{font-size:clamp(4.2rem,22vw,11rem);color:var(--gold);direction:ltr;letter-spacing:-1px;text-shadow:5px 5px 0 var(--ink)}
+.brand span{color:#fff}
+.hero p{font-size:1.25rem;margin:18px auto 28px;max-width:30ch}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:3px solid var(--ink);background:var(--gold);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:#fff;margin-inline-start:10px}
+.crumbs{position:absolute;inset:auto 0 0 0;height:18px;background:radial-gradient(circle at 9px 18px,var(--paper) 9px,transparent 10px) repeat-x;background-size:18px 18px}
+section{max-width:960px;margin:0 auto;padding:56px 20px}
+h2{font-size:2.4rem;color:var(--red);margin-bottom:6px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:var(--gold)}}
+.sub{margin:0 0 24px;opacity:.8}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px}
+.tab{font:inherit;font-weight:700;padding:8px 20px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--text);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--red);color:#fff;border-color:var(--red)}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.items li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:2px dashed var(--line)}
+.items b{font-size:1.1rem}
+.items small{display:block;opacity:.75;font-weight:400}
+.items .dots{flex:1}
+.price{font-weight:700;color:var(--red);white-space:nowrap}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .price{color:var(--gold)}}
+.band{background:var(--gold);color:var(--ink)}
+.band section{display:grid;gap:18px;text-align:center}
+.band h2{color:var(--ink);font-size:2.8rem}
+.info{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.info div{background:var(--soft);padding:20px;border-radius:14px;border:2px solid var(--line)}
+.info h3{font-size:1.4rem;color:var(--red)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .info h3{color:var(--gold)}}
+.info p{margin:6px 0 0}
+footer{background:var(--ink);color:#FFF3D6;text-align:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));font-size:.95rem}
+footer b{font-family:Lalezar;color:var(--gold);font-weight:400;font-size:1.2rem;direction:ltr;display:inline-block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav><span class="logo">SHAKZO B</span><span><a href="#menu">المنيو</a><a href="#order">اطلب</a><a href="#visit">مواعيدنا</a></span></nav>
+  <h1 class="brand">Shakzo <span>B</span></h1>
+  <p>دجاج مقلي مقرمش من بره، طري وعصيري من جوه.</p>
+  <a class="btn" href="#order">اطلب دلوقتي</a><a class="btn alt" href="#menu">شوف المنيو</a>
+  <div class="crumbs" aria-hidden="true"></div>
+</header>
+
+<main>
+<section id="menu">
+  <h2>المنيو</h2>
+  <p class="sub">الأسعار بالجنيه المصري.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <ul class="items" id="items" role="tabpanel"></ul>
+</section>
+
+<div class="band" id="order">
+  <section>
+    <h2>جعان؟ اطلب من مكانك</h2>
+    <p>ابعتلنا طلبك على واتساب وهنوصله لحد عندك سخن.</p>
+    <p><a class="btn" href="https://wa.me/201500056560?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B4%D9%83%D8%B2%D9%88%20%D8%A8%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8" rel="noopener">اطلب على واتساب</a></p>
+  </section>
+</div>
+
+<section id="visit">
+  <h2>تعالى زورنا</h2>
+  <p class="sub">كل التفاصيل دي مثال، غيرها ببيانات الفرع الحقيقية.</p>
+  <div class="info">
+    <div><h3>العنوان</h3><p>شارع المثال، المدينة، القاهرة</p></div>
+    <div><h3>المواعيد</h3><p>كل يوم من 12 ظهراً لحد 2 بعد نص الليل</p></div>
+    <div><h3>تليفون</h3><p dir="ltr" style="text-align:right">0150 005 6560</p></div>
+  </div>
+</section>
+</main>
+
+<footer><b>Shakzo B</b><br>© 2026 كل الحقوق محفوظة</footer>
+
+<script>
+const MENU={
+"المنيو":[["دجاج مقلي","",320],["Burger Sandwich","",150]]
+};
+const tabs=document.getElementById('tabs'),list=document.getElementById('items');
+function show(k){
+  [...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+  list.innerHTML=MENU[k].map(([n,d,p])=>`<li><span><b>${n}</b><small>${d}</small></span><span class="dots"></span><span class="price">${p} ج.م</span></li>`).join('');
+}
+Object.keys(MENU).forEach((k,i)=>{const b=document.createElement('button');b.className='tab';b.role='tab';b.textContent=k;b.dataset.k=k;b.onclick=()=>show(k);tabs.appendChild(b)});
+if(Object.keys(MENU).length<2)tabs.hidden=true;
+show(Object.keys(MENU)[0]);
+</script>
+</body>
+</html>
