@@ -92,9 +92,11 @@ footer b{font-family:Lalezar;color:var(--gold);font-weight:400;font-size:1.2rem;
     <h3>العدد</h3>
     <div class="step"><button type="button" data-t="qty" data-d="-1" data-min="1" aria-label="أقل">−</button><output id="qty">1</output><button type="button" data-t="qty" data-d="1" data-min="1" aria-label="أكتر">+</button></div>
     <h3>عادي ولا سبايسي؟</h3><div class="chips" id="gSpice"></div>
-    <h3>نوع الصوص (ممكن أكتر من واحد)</h3><div class="chips" id="gSauce"></div>
+    <h3 id="sauceTitle">نوع الصوص</h3><div class="chips" id="gSauce"></div>
     <h3 id="friesTitle">إضافة بطاطس</h3>
     <div class="step"><button type="button" data-t="fries" data-d="-1" data-min="0" aria-label="أقل">−</button><output id="fries">0</output><button type="button" data-t="fries" data-d="1" data-min="0" aria-label="أكتر">+</button></div>
+    <h3 id="slawTitle">إضافة كول سلو</h3>
+    <div class="step"><button type="button" data-t="slaw" data-d="-1" data-min="0" aria-label="أقل">−</button><output id="slaw">0</output><button type="button" data-t="slaw" data-d="1" data-min="0" aria-label="أكتر">+</button></div>
     <button type="button" class="btn" id="add">أضف للطلب</button>
   </div>
   <div class="box" id="cart" hidden>
@@ -120,7 +122,9 @@ footer b{font-family:Lalezar;color:var(--gold);font-weight:400;font-size:1.2rem;
 
 <script>
 const PHONE="201500056560";
-const FRIES_PRICE=0; // اكتب هنا سعر طبق البطاطس الإضافي
+const FRIES_PRICE=30;
+const SLAW_PRICE=25;
+const SAUCE_EXTRA=25; // أول صوص مجاني، كل صوص زيادة بالسعر ده
 const ITEMS=[["فرخة مقلية",320],["نصف فرخة مقلية",160],["Burger Sandwich",150]];
 const SPICE=["عادي","سبايسي"];
 const SAUCES=["ثوم","رانش","سويت شيلي","جبنة","باربكيو"];
@@ -133,24 +137,29 @@ $('menuList').innerHTML=ITEMS.map(([n,p])=>`<li><b>${n}</b><span class="dots"></
 chips($('gItem'),'radio','item',ITEMS.map(x=>x[0]+' — '+x[1]+' ج.م'),true);
 chips($('gSpice'),'radio','spice',SPICE,true);
 chips($('gSauce'),'checkbox','sauce',SAUCES,false);
-if(FRIES_PRICE)$('friesTitle').textContent='إضافة بطاطس (+'+FRIES_PRICE+' ج.م للطبق)';
+$('sauceTitle').textContent='نوع الصوص (الأول مجاني، كل صوص زيادة +'+SAUCE_EXTRA+' ج.م)';
+$('friesTitle').textContent='إضافة بطاطس (+'+FRIES_PRICE+' ج.م للطبق)';
+$('slawTitle').textContent='إضافة كول سلو (+'+SLAW_PRICE+' ج.م للطبق)';
 document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{
   const o=$(b.dataset.t);
   o.textContent=Math.max(+b.dataset.min,+o.textContent+ +b.dataset.d);
 });
 const lines=[];
+function cost(l){
+  return ITEMS[l.i][1]*l.q+FRIES_PRICE*l.f+SLAW_PRICE*l.c+Math.max(0,l.sa.length-1)*SAUCE_EXTRA;
+}
 function desc(l){
   return l.q+' × '+ITEMS[l.i][0]+' ('+SPICE[l.sp]+')'
     +(l.sa.length?' — صوص: '+l.sa.join('، '):' — بدون صوص')
-    +(l.f?' — بطاطس إضافية: '+l.f:'');
+    +(l.f?' — بطاطس إضافية: '+l.f:'')
+    +(l.c?' — كول سلو: '+l.c:'')
+    +' = '+cost(l)+' ج.م';
 }
 function draw(){
   $('cart').hidden=!lines.length;
   $('lines').innerHTML=lines.map((l,k)=>`<li><span>${desc(l)}</span><button type="button" data-k="${k}">حذف</button></li>`).join('');
   document.querySelectorAll('#lines button').forEach(b=>b.onclick=()=>{lines.splice(+b.dataset.k,1);draw()});
-  const total=lines.reduce((s,l)=>s+ITEMS[l.i][1]*l.q+FRIES_PRICE*l.f,0);
-  const noFries=!FRIES_PRICE&&lines.some(l=>l.f);
-  const t='الإجمالي: '+total+' ج.م'+(noFries?' (بدون سعر البطاطس الإضافية)':'');
+  const t='الإجمالي: '+lines.reduce((s,l)=>s+cost(l),0)+' ج.م';
   $('total').textContent=t;
   const msg='أهلاً شكزو بي، عايز أطلب:\n'+lines.map((l,k)=>(k+1)+') '+desc(l)).join('\n')+'\n'+t;
   $('send').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
@@ -161,7 +170,8 @@ $('add').onclick=()=>{
     q:+$('qty').textContent,
     sp:+q('[name=spice]:checked').value,
     sa:[...document.querySelectorAll('[name=sauce]:checked')].map(c=>SAUCES[c.value]),
-    f:+$('fries').textContent
+    f:+$('fries').textContent,
+    c:+$('slaw').textContent
   });
   draw();
   $('cart').scrollIntoView({behavior:'smooth',block:'nearest'});
