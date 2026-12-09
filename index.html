@@ -3,60 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shakzo B | دجاج مقلي</title>
+<title>Shakzo B | دجاج مقلي - توصيل</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Lalezar&display=swap" rel="stylesheet">
 <style>
-:root{--red:#C8102E;--gold:#FFC21A;--ink:#2B1810;--paper:#FFFDF7;--soft:#FFF1CC;--line:#EBD9A8;--text:#2B1810;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--red:#C8102E;--gold:#FFC21A;--ink:#2B1810;--paper:#FFFDF7;--soft:#FFF1CC;--line:#EBD9A8;--text:#2B1810}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1F130D;--soft:#33200F;--line:#5A3A1E;--text:#FFF3D6}}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--paper);color:var(--text);font-family:Cairo,system-ui,sans-serif;line-height:1.7}
 h1,h2,h3{font-family:Lalezar,Cairo,sans-serif;font-weight:400;margin:0;line-height:1.1}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.hero{background:var(--red);color:#fff;padding:28px 20px 56px;text-align:center;position:relative;overflow:hidden}
-.hero nav{display:flex;justify-content:space-between;align-items:center;max-width:960px;margin:0 auto 36px;font-weight:600}
-.hero nav a{text-decoration:none;margin-inline-start:16px}
-.logo{font-family:Lalezar;font-size:1.6rem;letter-spacing:.5px;direction:ltr;color:var(--gold)}
-.brand{font-size:clamp(4.2rem,22vw,11rem);color:var(--gold);direction:ltr;letter-spacing:-1px;text-shadow:5px 5px 0 var(--ink)}
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.logo{font-family:Lalezar;font-size:1.5rem;direction:ltr;color:var(--gold);text-decoration:none}
+.cartbtn{background:var(--gold);color:var(--ink);font-weight:700;padding:6px 16px;border-radius:999px;text-decoration:none}
+.cartbtn b{background:var(--red);color:#fff;border-radius:999px;padding:0 9px;margin-inline-start:6px}
+.hero{background:var(--red);color:#fff;padding:30px 20px 60px;text-align:center;position:relative;overflow:hidden}
+.brand{font-size:clamp(4.2rem,22vw,10rem);color:var(--gold);direction:ltr;letter-spacing:-1px;text-shadow:5px 5px 0 var(--ink)}
 .brand span{color:#fff}
-.hero p{font-size:1.25rem;margin:18px auto 28px;max-width:30ch}
-.btn{display:inline-block;font:inherit;cursor:pointer;padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:3px solid var(--ink);background:var(--gold);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.hero p{font-size:1.25rem;margin:14px auto 24px;max-width:30ch}
+.btn{display:inline-block;font:inherit;cursor:pointer;padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:3px solid var(--ink);background:var(--gold);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s;text-align:center}
 .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-.btn.alt{background:#fff;margin-inline-start:10px}
+.btn.alt{background:#fff}
 .crumbs{position:absolute;inset:auto 0 0 0;height:18px;background:radial-gradient(circle at 9px 18px,var(--paper) 9px,transparent 10px) repeat-x;background-size:18px 18px}
-section{max-width:960px;margin:0 auto;padding:56px 20px}
+.offer{background:var(--gold);color:var(--ink);text-align:center;padding:14px 20px;font-weight:700;font-size:1.1rem}
+section{max-width:960px;margin:0 auto;padding:48px 20px}
 h2{font-size:2.4rem;color:var(--red);margin-bottom:6px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:var(--gold)}}
 .sub{margin:0 0 24px;opacity:.8}
-.items{list-style:none;margin:0;padding:0}
-.items li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:2px dashed var(--line)}
-.items b{font-size:1.1rem}
-.items .dots{flex:1}
-.price{font-weight:700;color:var(--red);white-space:nowrap}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{border:3px solid var(--ink);border-radius:18px;padding:18px;box-shadow:5px 5px 0 var(--ink);background:var(--soft);display:grid;gap:8px}
+.card h3{font-size:1.6rem}
+.price{font-weight:700;color:var(--red);margin:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .price{color:var(--gold)}}
-.band{background:var(--gold);color:var(--ink)}
-.band h2{color:var(--ink)}
-.box{background:var(--paper);color:var(--text);border:3px solid var(--ink);border-radius:18px;padding:20px;margin-bottom:20px;box-shadow:5px 5px 0 var(--ink)}
-.box h3{font-size:1.25rem;color:var(--red);margin:16px 0 8px}
-.box h3:first-child{margin-top:0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .box h3{color:var(--gold)}}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{position:relative}
-.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.chip span{display:block;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);font-weight:600;background:transparent}
-.chip input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
-.chip input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
-.step{display:inline-flex;align-items:center;gap:14px}
-.step button{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:var(--gold);color:var(--ink);font:700 1.4rem Cairo;cursor:pointer;line-height:1}
-.step output{min-width:2ch;text-align:center;font-weight:700;font-size:1.3rem}
-#add{margin-top:20px;width:100%}
+.band{background:var(--soft)}
+.box{border:3px solid var(--ink);border-radius:18px;padding:18px;background:var(--paper);box-shadow:5px 5px 0 var(--ink);margin-bottom:18px}
 #lines{list-style:none;margin:0;padding:0}
 #lines li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dashed var(--line)}
 #lines button{border:0;background:none;color:var(--red);font:700 1rem Cairo;cursor:pointer}
-#total{font-weight:700;font-size:1.15rem;margin:14px 0}
-#send{width:100%;text-align:center}
+.row{display:flex;justify-content:space-between;padding:4px 0}
+.row.t{font-weight:700;font-size:1.25rem;border-top:3px solid var(--ink);margin-top:6px;padding-top:8px}
+.f{display:grid;gap:10px;margin-top:6px}
+.f label{font-weight:600}
+.f input,.f select,.f textarea,.sheet input[type=text]{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--text)}
+#err{color:var(--red);font-weight:700;margin:8px 0 0;min-height:1.6em}
+#send{width:100%;margin-top:8px}
 .info{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .info div{background:var(--soft);padding:20px;border-radius:14px;border:2px solid var(--line)}
 .info h3{font-size:1.4rem;color:var(--red)}
@@ -64,46 +55,71 @@ h2{font-size:2.4rem;color:var(--red);margin-bottom:6px}
 .info p{margin:6px 0 0}
 footer{background:var(--ink);color:#FFF3D6;text-align:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));font-size:.95rem}
 footer b{font-family:Lalezar;color:var(--gold);font-weight:400;font-size:1.2rem;direction:ltr;display:inline-block}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.ov.on{display:flex}
+.sheet{background:var(--paper);color:var(--text);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet h3{font-size:1.8rem}
+.sheet h4{margin:14px 0 6px;font-size:1.05rem;color:var(--red)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sheet h4{color:var(--gold)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:block;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);font-weight:600}
+.chip input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.step{display:inline-flex;align-items:center;gap:14px}
+.step button{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:var(--gold);color:var(--ink);font:700 1.4rem Cairo;cursor:pointer;line-height:1}
+.step output{min-width:2ch;text-align:center;font-weight:700;font-size:1.3rem}
+.acts{display:grid;gap:10px;margin-top:18px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 22px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+#toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div class="top">
+  <a class="logo" href="#">SHAKZO B</a>
+  <a class="cartbtn" href="#cart">السلة <b id="cnt">0</b></a>
+</div>
+
 <header class="hero">
-  <nav><span class="logo">SHAKZO B</span><span><a href="#menu">المنيو</a><a href="#order">اطلب</a><a href="#visit">مواعيدنا</a></span></nav>
   <h1 class="brand">Shakzo <span>B</span></h1>
-  <p>دجاج مقلي مقرمش من بره، طري وعصيري من جوه.</p>
-  <a class="btn" href="#order">اطلب دلوقتي</a><a class="btn alt" href="#menu">شوف المنيو</a>
+  <p>دجاج مقلي مقرمش من بره، طري وعصيري من جوه. توصيل لحد باب البيت.</p>
+  <a class="btn" href="#menu">اطلب دلوقتي</a>
   <div class="crumbs" aria-hidden="true"></div>
 </header>
+
+<div class="offer" id="offer" hidden></div>
 
 <main>
 <section id="menu">
   <h2>المنيو</h2>
-  <p class="sub">الأسعار بالجنيه المصري.</p>
-  <ul class="items" id="menuList"></ul>
+  <p class="sub">اختار صنفك وضيفه للسلة.</p>
+  <div class="grid" id="grid"></div>
 </section>
 
 <div class="band">
-<section id="order">
-  <h2>اطلب دلوقتي</h2>
-  <p class="sub">اختار طلبك وابعته على واتساب.</p>
-  <div class="box">
-    <h3>الصنف</h3><div class="chips" id="gItem"></div>
-    <h3>العدد</h3>
-    <div class="step"><button type="button" data-t="qty" data-d="-1" data-min="1" aria-label="أقل">−</button><output id="qty">1</output><button type="button" data-t="qty" data-d="1" data-min="1" aria-label="أكتر">+</button></div>
-    <h3>عادي ولا سبايسي؟</h3><div class="chips" id="gSpice"></div>
-    <h3 id="sauceTitle">نوع الصوص</h3><div class="chips" id="gSauce"></div>
-    <h3 id="friesTitle">إضافة بطاطس</h3>
-    <div class="step"><button type="button" data-t="fries" data-d="-1" data-min="0" aria-label="أقل">−</button><output id="fries">0</output><button type="button" data-t="fries" data-d="1" data-min="0" aria-label="أكتر">+</button></div>
-    <h3 id="slawTitle">إضافة كول سلو</h3>
-    <div class="step"><button type="button" data-t="slaw" data-d="-1" data-min="0" aria-label="أقل">−</button><output id="slaw">0</output><button type="button" data-t="slaw" data-d="1" data-min="0" aria-label="أكتر">+</button></div>
-    <button type="button" class="btn" id="add">أضف للطلب</button>
-  </div>
-  <div class="box" id="cart" hidden>
-    <h3>طلبك</h3>
-    <ul id="lines"></ul>
-    <p id="total"></p>
-    <a class="btn" id="send" href="#" rel="noopener">ابعت الطلب على واتساب</a>
+<section id="cart">
+  <h2>سلة الأوردر</h2>
+  <p class="sub">راجع أوردرك واكتب بياناتك، وابعته على واتساب.</p>
+  <p id="empty">السلة فاضية، ضيف أصناف من المنيو.</p>
+  <div id="full" hidden>
+    <div class="box">
+      <ul id="lines"></ul>
+      <div class="row"><span>الإجمالي الفرعي</span><span id="sub"></span></div>
+      <div class="row"><span>التوصيل</span><span id="fee"></span></div>
+      <div class="row t"><span>الإجمالي</span><span id="tot"></span></div>
+    </div>
+    <div class="box f">
+      <label for="nm">الاسم</label><input id="nm" autocomplete="name">
+      <label for="ph">رقم الموبايل</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel">
+      <label for="ar">منطقة التوصيل</label><select id="ar"></select>
+      <label for="ad">العنوان بالتفصيل</label><input id="ad" autocomplete="street-address">
+      <label for="nt">ملاحظات على الأوردر (اختياري)</label><textarea id="nt" rows="2"></textarea>
+      <p id="err" role="alert"></p>
+      <button type="button" class="btn" id="send">ابعت الأوردر واتساب</button>
+      <p class="sub" style="margin:6px 0 0">الدفع: كاش عند الاستلام</p>
+    </div>
   </div>
 </section>
 </div>
@@ -118,64 +134,113 @@ footer b{font-family:Lalezar;color:var(--gold);font-weight:400;font-size:1.2rem;
 </section>
 </main>
 
-<footer><b>Shakzo B</b><br>© 2026 كل الحقوق محفوظة</footer>
+<footer><b>Shakzo B</b><br>دجاج مقلي · شبين الكوم، المنوفية<br>© 2026 كل الحقوق محفوظة</footer>
+
+<div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
 
 <script>
 const PHONE="201500056560";
+const OFFER=""; // اكتب هنا عرض اليوم وهيظهر فوق المنيو، سيبه فاضي لو مفيش عرض
 const FRIES_PRICE=30;
 const SLAW_PRICE=25;
 const SAUCE_EXTRA=25; // أول صوص مجاني، كل صوص زيادة بالسعر ده
 const ITEMS=[["فرخة مقلية",320],["نصف فرخة مقلية",160],["Burger Sandwich",150]];
+const AREAS=[["داخل شبين الكوم",20],["خارج شبين الكوم",35]]; // أمثلة، عدّلها بمناطقك وأسعارك
 const SPICE=["عادي","سبايسي"];
 const SAUCES=["ثوم","رانش","سويت شيلي","جبنة","باربكيو"];
 const $=id=>document.getElementById(id);
-const q=s=>document.querySelector(s);
-function chips(box,type,name,list,first){
-  box.innerHTML=list.map((t,i)=>`<label class="chip"><input type="${type}" name="${name}" value="${i}" ${first&&i===0?'checked':''}><span>${t}</span></label>`).join('');
+const money=n=>n+' ج.م';
+const price=(i,q,sn,f,c)=>ITEMS[i][1]*q+FRIES_PRICE*f+SLAW_PRICE*c+Math.max(0,sn-1)*SAUCE_EXTRA;
+const cart=[];
+let cur=0;
+
+if(OFFER){$('offer').textContent=OFFER;$('offer').hidden=false}
+$('grid').innerHTML=ITEMS.map((x,i)=>`<div class="card"><h3>${x[0]}</h3><p class="price">${money(x[1])}</p><button type="button" class="btn" data-i="${i}">ضيف للسلة</button></div>`).join('');
+$('ar').innerHTML='<option value="">— اختار المنطقة —</option>'+AREAS.map((a,k)=>`<option value="${k}">${a[0]} (+${a[1]} ج.م)</option>`).join('');
+$('grid').onclick=e=>{const b=e.target.closest('[data-i]');if(b)openItem(+b.dataset.i)};
+
+function step(id,min,v){
+  return `<div class="step"><button type="button" data-t="m_${id}" data-d="-1" data-min="${min}" aria-label="أقل">−</button><output id="m_${id}">${v}</output><button type="button" data-t="m_${id}" data-d="1" data-min="${min}" aria-label="أكتر">+</button></div>`;
 }
-$('menuList').innerHTML=ITEMS.map(([n,p])=>`<li><b>${n}</b><span class="dots"></span><span class="price">${p} ج.م</span></li>`).join('');
-chips($('gItem'),'radio','item',ITEMS.map(x=>x[0]+' — '+x[1]+' ج.م'),true);
-chips($('gSpice'),'radio','spice',SPICE,true);
-chips($('gSauce'),'checkbox','sauce',SAUCES,false);
-$('sauceTitle').textContent='نوع الصوص (الأول مجاني، كل صوص زيادة +'+SAUCE_EXTRA+' ج.م)';
-$('friesTitle').textContent='إضافة بطاطس (+'+FRIES_PRICE+' ج.م للطبق)';
-$('slawTitle').textContent='إضافة كول سلو (+'+SLAW_PRICE+' ج.م للطبق)';
-document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{
-  const o=$(b.dataset.t);
-  o.textContent=Math.max(+b.dataset.min,+o.textContent+ +b.dataset.d);
-});
-const lines=[];
-function cost(l){
-  return ITEMS[l.i][1]*l.q+FRIES_PRICE*l.f+SLAW_PRICE*l.c+Math.max(0,l.sa.length-1)*SAUCE_EXTRA;
+function openItem(i){
+  cur=i;
+  $('sheet').innerHTML=`<h3>${ITEMS[i][0]}</h3><p class="price">${money(ITEMS[i][1])}</p>
+  <h4>العدد</h4>${step('qty',1,1)}
+  <h4>عادي ولا سبايسي؟</h4><div class="chips">${SPICE.map((t,k)=>`<label class="chip"><input type="radio" name="sp" value="${k}" ${k?'':'checked'}><span>${t}</span></label>`).join('')}</div>
+  <h4>الصوص (الأول مجاني، كل صوص زيادة +${SAUCE_EXTRA} ج.م)</h4><div class="chips">${SAUCES.map((t,k)=>`<label class="chip"><input type="checkbox" name="sa" value="${k}"><span>${t}</span></label>`).join('')}</div>
+  <h4>إضافة بطاطس (+${FRIES_PRICE} ج.م للطبق)</h4>${step('fries',0,0)}
+  <h4>إضافة كول سلو (+${SLAW_PRICE} ج.م للطبق)</h4>${step('slaw',0,0)}
+  <h4>ملاحظات على الصنف (اختياري)</h4><input type="text" id="m_note">
+  <div class="acts"><button type="button" class="btn" id="ok"></button><button type="button" class="btn alt" id="no">إلغاء</button></div>`;
+  $('ov').classList.add('on');
+  upd();
 }
+function vals(){
+  return {
+    i:cur,
+    q:+$('m_qty').textContent,
+    sp:+document.querySelector('[name=sp]:checked').value,
+    sa:[...document.querySelectorAll('[name=sa]:checked')].map(c=>SAUCES[c.value]),
+    f:+$('m_fries').textContent,
+    c:+$('m_slaw').textContent,
+    note:$('m_note').value.trim()
+  };
+}
+function upd(){const v=vals();$('ok').textContent='ضيف للسلة — '+money(price(v.i,v.q,v.sa.length,v.f,v.c))}
+function closeSheet(){$('ov').classList.remove('on')}
+$('sheet').onclick=e=>{
+  const b=e.target.closest('[data-d]');
+  if(b){const o=$(b.dataset.t);o.textContent=Math.max(+b.dataset.min,+o.textContent+ +b.dataset.d);upd();return}
+  if(e.target.id==='ok'){cart.push(vals());closeSheet();render();toast('اتضاف للسلة')}
+  if(e.target.id==='no')closeSheet();
+};
+$('sheet').onchange=upd;
+$('ov').onclick=e=>{if(e.target.id==='ov')closeSheet()};
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)}
+function cost(l){return price(l.i,l.q,l.sa.length,l.f,l.c)}
 function desc(l){
   return l.q+' × '+ITEMS[l.i][0]+' ('+SPICE[l.sp]+')'
     +(l.sa.length?' — صوص: '+l.sa.join('، '):' — بدون صوص')
     +(l.f?' — بطاطس إضافية: '+l.f:'')
     +(l.c?' — كول سلو: '+l.c:'')
-    +' = '+cost(l)+' ج.م';
+    +(l.note?' — ملاحظة: '+l.note:'');
 }
-function draw(){
-  $('cart').hidden=!lines.length;
-  $('lines').innerHTML=lines.map((l,k)=>`<li><span>${desc(l)}</span><button type="button" data-k="${k}">حذف</button></li>`).join('');
-  document.querySelectorAll('#lines button').forEach(b=>b.onclick=()=>{lines.splice(+b.dataset.k,1);draw()});
-  const t='الإجمالي: '+lines.reduce((s,l)=>s+cost(l),0)+' ج.م';
-  $('total').textContent=t;
-  const msg='أهلاً شكزو بي، عايز أطلب:\n'+lines.map((l,k)=>(k+1)+') '+desc(l)).join('\n')+'\n'+t;
-  $('send').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
+function totals(){
+  const sub=cart.reduce((s,l)=>s+cost(l),0);
+  const a=$('ar').value;
+  const fee=a===''?null:AREAS[+a][1];
+  return {sub,fee,tot:sub+(fee||0)};
 }
-$('add').onclick=()=>{
-  lines.push({
-    i:+q('[name=item]:checked').value,
-    q:+$('qty').textContent,
-    sp:+q('[name=spice]:checked').value,
-    sa:[...document.querySelectorAll('[name=sauce]:checked')].map(c=>SAUCES[c.value]),
-    f:+$('fries').textContent,
-    c:+$('slaw').textContent
-  });
-  draw();
-  $('cart').scrollIntoView({behavior:'smooth',block:'nearest'});
+function render(){
+  $('cnt').textContent=cart.reduce((s,l)=>s+l.q,0);
+  $('empty').hidden=cart.length>0;
+  $('full').hidden=!cart.length;
+  $('lines').innerHTML=cart.map((l,k)=>`<li><span>${desc(l)}<br><b>${money(cost(l))}</b></span><button type="button" data-k="${k}">حذف</button></li>`).join('');
+  document.querySelectorAll('#lines button').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.k,1);render()});
+  const t=totals();
+  $('sub').textContent=money(t.sub);
+  $('fee').textContent=t.fee===null?'اختار المنطقة':money(t.fee);
+  $('tot').textContent=money(t.tot);
+}
+$('ar').onchange=render;
+$('send').onclick=()=>{
+  const nm=$('nm').value.trim(),ph=$('ph').value.trim(),ad=$('ad').value.trim(),a=$('ar').value;
+  if(!nm||!ph||a===''||!ad){$('err').textContent='اكتب الاسم والموبايل واختار المنطقة واكتب العنوان.';return}
+  $('err').textContent='';
+  const t=totals();
+  const msg='أهلاً شكزو بي، أوردر جديد:\n'
+    +cart.map((l,k)=>(k+1)+') '+desc(l)+' = '+money(cost(l))).join('\n')
+    +'\n\nالإجمالي الفرعي: '+money(t.sub)
+    +'\nالتوصيل ('+AREAS[+a][0]+'): '+money(t.fee)
+    +'\nالإجمالي: '+money(t.tot)
+    +'\nالدفع: كاش عند الاستلام'
+    +'\n\nالاسم: '+nm+'\nالموبايل: '+ph+'\nالمنطقة: '+AREAS[+a][0]+'\nالعنوان: '+ad
+    +($('nt').value.trim()?'\nملاحظات: '+$('nt').value.trim():'');
+  location.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
 };
+render();
 </script>
 </body>
 </html>
