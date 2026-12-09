@@ -22,7 +22,7 @@ a{color:inherit}
 .brand{font-size:clamp(4.2rem,22vw,11rem);color:var(--gold);direction:ltr;letter-spacing:-1px;text-shadow:5px 5px 0 var(--ink)}
 .brand span{color:#fff}
 .hero p{font-size:1.25rem;margin:18px auto 28px;max-width:30ch}
-.btn{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:3px solid var(--ink);background:var(--gold);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn{display:inline-block;font:inherit;cursor:pointer;padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:3px solid var(--ink);background:var(--gold);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
 .btn.alt{background:#fff;margin-inline-start:10px}
 .crumbs{position:absolute;inset:auto 0 0 0;height:18px;background:radial-gradient(circle at 9px 18px,var(--paper) 9px,transparent 10px) repeat-x;background-size:18px 18px}
@@ -30,19 +30,33 @@ section{max-width:960px;margin:0 auto;padding:56px 20px}
 h2{font-size:2.4rem;color:var(--red);margin-bottom:6px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:var(--gold)}}
 .sub{margin:0 0 24px;opacity:.8}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px}
-.tab{font:inherit;font-weight:700;padding:8px 20px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--text);cursor:pointer;white-space:nowrap}
-.tab[aria-selected="true"]{background:var(--red);color:#fff;border-color:var(--red)}
-.items{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.items{list-style:none;margin:0;padding:0}
 .items li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:2px dashed var(--line)}
 .items b{font-size:1.1rem}
-.items small{display:block;opacity:.75;font-weight:400}
 .items .dots{flex:1}
 .price{font-weight:700;color:var(--red);white-space:nowrap}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .price{color:var(--gold)}}
 .band{background:var(--gold);color:var(--ink)}
-.band section{display:grid;gap:18px;text-align:center}
-.band h2{color:var(--ink);font-size:2.8rem}
+.band h2{color:var(--ink)}
+.box{background:var(--paper);color:var(--text);border:3px solid var(--ink);border-radius:18px;padding:20px;margin-bottom:20px;box-shadow:5px 5px 0 var(--ink)}
+.box h3{font-size:1.25rem;color:var(--red);margin:16px 0 8px}
+.box h3:first-child{margin-top:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .box h3{color:var(--gold)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:block;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);font-weight:600;background:transparent}
+.chip input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.step{display:inline-flex;align-items:center;gap:14px}
+.step button{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:var(--gold);color:var(--ink);font:700 1.4rem Cairo;cursor:pointer;line-height:1}
+.step output{min-width:2ch;text-align:center;font-weight:700;font-size:1.3rem}
+#add{margin-top:20px;width:100%}
+#lines{list-style:none;margin:0;padding:0}
+#lines li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dashed var(--line)}
+#lines button{border:0;background:none;color:var(--red);font:700 1rem Cairo;cursor:pointer}
+#total{font-weight:700;font-size:1.15rem;margin:14px 0}
+#send{width:100%;text-align:center}
 .info{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .info div{background:var(--soft);padding:20px;border-radius:14px;border:2px solid var(--line)}
 .info h3{font-size:1.4rem;color:var(--red)}
@@ -66,24 +80,37 @@ footer b{font-family:Lalezar;color:var(--gold);font-weight:400;font-size:1.2rem;
 <section id="menu">
   <h2>المنيو</h2>
   <p class="sub">الأسعار بالجنيه المصري.</p>
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <ul class="items" id="items" role="tabpanel"></ul>
+  <ul class="items" id="menuList"></ul>
 </section>
 
-<div class="band" id="order">
-  <section>
-    <h2>جعان؟ اطلب من مكانك</h2>
-    <p>ابعتلنا طلبك على واتساب وهنوصله لحد عندك سخن.</p>
-    <p><a class="btn" href="https://wa.me/201500056560?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B4%D9%83%D8%B2%D9%88%20%D8%A8%D9%8A%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8" rel="noopener">اطلب على واتساب</a></p>
-  </section>
+<div class="band">
+<section id="order">
+  <h2>اطلب دلوقتي</h2>
+  <p class="sub">اختار طلبك وابعته على واتساب.</p>
+  <div class="box">
+    <h3>الصنف</h3><div class="chips" id="gItem"></div>
+    <h3>العدد</h3>
+    <div class="step"><button type="button" data-t="qty" data-d="-1" data-min="1" aria-label="أقل">−</button><output id="qty">1</output><button type="button" data-t="qty" data-d="1" data-min="1" aria-label="أكتر">+</button></div>
+    <h3>عادي ولا سبايسي؟</h3><div class="chips" id="gSpice"></div>
+    <h3>نوع الصوص (ممكن أكتر من واحد)</h3><div class="chips" id="gSauce"></div>
+    <h3 id="friesTitle">إضافة بطاطس</h3>
+    <div class="step"><button type="button" data-t="fries" data-d="-1" data-min="0" aria-label="أقل">−</button><output id="fries">0</output><button type="button" data-t="fries" data-d="1" data-min="0" aria-label="أكتر">+</button></div>
+    <button type="button" class="btn" id="add">أضف للطلب</button>
+  </div>
+  <div class="box" id="cart" hidden>
+    <h3>طلبك</h3>
+    <ul id="lines"></ul>
+    <p id="total"></p>
+    <a class="btn" id="send" href="#" rel="noopener">ابعت الطلب على واتساب</a>
+  </div>
+</section>
 </div>
 
 <section id="visit">
   <h2>تعالى زورنا</h2>
-  <p class="sub">كل التفاصيل دي مثال، غيرها ببيانات الفرع الحقيقية.</p>
   <div class="info">
-    <div><h3>العنوان</h3><p>شارع المثال، المدينة، القاهرة</p></div>
-    <div><h3>المواعيد</h3><p>كل يوم من 12 ظهراً لحد 2 بعد نص الليل</p></div>
+    <div><h3>العنوان</h3><p>شبين الكوم، المنوفية</p></div>
+    <div><h3>المواعيد</h3><p>كل يوم من 2 الظهر لحد 2 بعد نص الليل</p></div>
     <div><h3>تليفون</h3><p dir="ltr" style="text-align:right">0150 005 6560</p></div>
   </div>
 </section>
@@ -92,17 +119,53 @@ footer b{font-family:Lalezar;color:var(--gold);font-weight:400;font-size:1.2rem;
 <footer><b>Shakzo B</b><br>© 2026 كل الحقوق محفوظة</footer>
 
 <script>
-const MENU={
-"المنيو":[["دجاج مقلي","",320],["Burger Sandwich","",150]]
-};
-const tabs=document.getElementById('tabs'),list=document.getElementById('items');
-function show(k){
-  [...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
-  list.innerHTML=MENU[k].map(([n,d,p])=>`<li><span><b>${n}</b><small>${d}</small></span><span class="dots"></span><span class="price">${p} ج.م</span></li>`).join('');
+const PHONE="201500056560";
+const FRIES_PRICE=0; // اكتب هنا سعر طبق البطاطس الإضافي
+const ITEMS=[["فرخة مقلية",320],["نصف فرخة مقلية",160],["Burger Sandwich",150]];
+const SPICE=["عادي","سبايسي"];
+const SAUCES=["ثوم","رانش","سويت شيلي","جبنة","باربكيو"];
+const $=id=>document.getElementById(id);
+const q=s=>document.querySelector(s);
+function chips(box,type,name,list,first){
+  box.innerHTML=list.map((t,i)=>`<label class="chip"><input type="${type}" name="${name}" value="${i}" ${first&&i===0?'checked':''}><span>${t}</span></label>`).join('');
 }
-Object.keys(MENU).forEach((k,i)=>{const b=document.createElement('button');b.className='tab';b.role='tab';b.textContent=k;b.dataset.k=k;b.onclick=()=>show(k);tabs.appendChild(b)});
-if(Object.keys(MENU).length<2)tabs.hidden=true;
-show(Object.keys(MENU)[0]);
+$('menuList').innerHTML=ITEMS.map(([n,p])=>`<li><b>${n}</b><span class="dots"></span><span class="price">${p} ج.م</span></li>`).join('');
+chips($('gItem'),'radio','item',ITEMS.map(x=>x[0]+' — '+x[1]+' ج.م'),true);
+chips($('gSpice'),'radio','spice',SPICE,true);
+chips($('gSauce'),'checkbox','sauce',SAUCES,false);
+if(FRIES_PRICE)$('friesTitle').textContent='إضافة بطاطس (+'+FRIES_PRICE+' ج.م للطبق)';
+document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{
+  const o=$(b.dataset.t);
+  o.textContent=Math.max(+b.dataset.min,+o.textContent+ +b.dataset.d);
+});
+const lines=[];
+function desc(l){
+  return l.q+' × '+ITEMS[l.i][0]+' ('+SPICE[l.sp]+')'
+    +(l.sa.length?' — صوص: '+l.sa.join('، '):' — بدون صوص')
+    +(l.f?' — بطاطس إضافية: '+l.f:'');
+}
+function draw(){
+  $('cart').hidden=!lines.length;
+  $('lines').innerHTML=lines.map((l,k)=>`<li><span>${desc(l)}</span><button type="button" data-k="${k}">حذف</button></li>`).join('');
+  document.querySelectorAll('#lines button').forEach(b=>b.onclick=()=>{lines.splice(+b.dataset.k,1);draw()});
+  const total=lines.reduce((s,l)=>s+ITEMS[l.i][1]*l.q+FRIES_PRICE*l.f,0);
+  const noFries=!FRIES_PRICE&&lines.some(l=>l.f);
+  const t='الإجمالي: '+total+' ج.م'+(noFries?' (بدون سعر البطاطس الإضافية)':'');
+  $('total').textContent=t;
+  const msg='أهلاً شكزو بي، عايز أطلب:\n'+lines.map((l,k)=>(k+1)+') '+desc(l)).join('\n')+'\n'+t;
+  $('send').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
+}
+$('add').onclick=()=>{
+  lines.push({
+    i:+q('[name=item]:checked').value,
+    q:+$('qty').textContent,
+    sp:+q('[name=spice]:checked').value,
+    sa:[...document.querySelectorAll('[name=sauce]:checked')].map(c=>SAUCES[c.value]),
+    f:+$('fries').textContent
+  });
+  draw();
+  $('cart').scrollIntoView({behavior:'smooth',block:'nearest'});
+};
 </script>
 </body>
-</html> 
+</html>
